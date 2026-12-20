@@ -1,0 +1,31 @@
+# Virtual environments
+.venv/
+venv/
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Legacy snapshot backup (kept locally, not committed)
+legacy_backup/
+
+# Model weights and training outputs
+*.pt
+*.pth
+*.onnx
+*.engine
+*.safetensors
+runs/
+eval_results/
+
+# Local IDE / OS state
+.vscode/
+.idea/
+.DS_Store

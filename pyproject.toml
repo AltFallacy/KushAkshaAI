@@ -1,0 +1,76 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "kushaksha-ide"
+version = "0.1.0"
+description = "KushakshaAI — General-purpose Computer Vision IDE built with PySide6 and OrangeCV."
+license = { text = "Apache-2.0" }
+requires-python = ">=3.11"
+classifiers = [
+  "License :: OSI Approved :: Apache Software Foundation License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+  "orangecv",
+  "PySide6>=6.7,<6.11",
+  "pyqtgraph>=0.13",
+  "psutil>=5.9",
+  "pygments>=2.17",
+]
+
+[project.optional-dependencies]
+metrics = [
+  "nvidia-ml-py>=12.0",
+]
+yolo = [
+  "orangecv[yolo]",
+]
+ocr = [
+  "orangecv[ocr]",
+]
+sam = [
+  "orangecv[sam]",
+]
+eval = [
+  "orangecv[eval]",
+]
+dl-all = [
+  "orangecv[all]",
+  "nvidia-ml-py>=12.0",
+]
+dev = [
+  "pytest>=8.0",
+  "pytest-qt>=4.4",
+  "ruff>=0.6",
+  "mypy>=1.11",
+  "types-PyYAML>=6.0",
+]
+
+[project.scripts]
+kushaksha-ide = "kushaksha_ide.app:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/kushaksha_ide"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra -q"
+qt_api = "pyside6"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.12"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+ignore_missing_imports = true

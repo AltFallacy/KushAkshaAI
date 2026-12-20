@@ -1,0 +1,31 @@
+KushakshaAI
+Copyright 2026 KushakshaAI Contributors
+
+This product includes software developed for KushakshaAI and the OrangeCV library.
+
+--------------------------------------------------------------------------------
+THIRD-PARTY DEPENDENCIES (NOT BUNDLED IN SOURCE; INSTALLED SEPARATELY)
+--------------------------------------------------------------------------------
+KushakshaAI does not claim ownership of external libraries. Each dependency
+remains licensed under its own original terms:
+
+Core Runtime Dependencies:
+- PySide6 (Qt for Python): LGPLv3 / GPLv3 / Commercial (The Qt Company)
+- opencv-python-headless: Apache License 2.0
+- NumPy: BSD 3-Clause License
+- Pillow: Historical Permission Notice and Disclaimer (HPND) / MIT-CMU
+- PyYAML: MIT License
+- pyqtgraph: MIT License
+- psutil: BSD 3-Clause License
+- Pygments: BSD 2-Clause License
+
+Optional Dependencies (Installed Only When Explicitly Requested by the User):
+- nvidia-ml-py: BSD 3-Clause License
+- PyTorch & torchvision: BSD 3-Clause License
+- EasyOCR: Apache License 2.0
+- pandas: BSD 3-Clause License
+- lap: BSD 2-Clause License
+- Ultralytics: AGPL-3.0 or Ultralytics Enterprise License
+  (Note: Ultralytics is strictly optional and not required for core IDE or
+  OrangeCV functionality. Users enabling [yolo] or [sam] must comply with
+  Ultralytics' AGPL-3.0 / commercial licensing terms.)
